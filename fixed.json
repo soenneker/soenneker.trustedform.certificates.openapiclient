@@ -477,6 +477,12 @@
             "type": "string",
             "description": "When retaining a certificate, you can optionally pass the vendor name. This is intended for tracking the name of the company that provided the lead associated with the certificate. TrustedForm will record this value on the certificate stored in your account. Other accounts cannot see this value. When you use TrustedForm reporting, you can easily filter or group by vendor.\n",
             "example": "Acme Co."
+          },
+          "vendor_account_id": {
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string",
+            "description": "The ActiveProspect account ID of the vendor that sent the lead, as returned by the Accounts API \u0060GET /api/network/connections\u0060 (\u0060company.account_id\u0060). It is a 24-character hexadecimal string. TrustedForm sends this value with the retain to its reporting. It is not stored with the certificate. It applies to web certificates only: Facebook, mobile and social retains ignore it. A value with a different format is ignored without an error, and the certificate is still retained.\n",
+            "example": "535acd544efbbeb6cc000004"
           }
         },
         "description": "Though both \u0060retain\u0060 parameters are optional, we strongly recommend using them. Doing so will record additional metadata on your stored certificate which is often of use down the road.\n",
@@ -505,6 +511,11 @@
             "type": "string",
             "description": "When retaining a certificate, you can optionally pass the vendor name. This is intended for tracking the name of the company that provided the lead associated with the certificate. TrustedForm will record this value on the certificate stored in your account. Other accounts cannot see this value. When you use TrustedForm reporting, you can easily filter or group by vendor.\n",
             "example": "Acme Co."
+          },
+          "vendor_account_id": {
+            "type": "string",
+            "description": "The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain of a web certificate with a valid value. It is absent when the request did not include it, when its format was not valid, when the certificate is not a web certificate (Facebook, mobile and social retains ignore it), or when your account had already retained the certificate.\n",
+            "example": "535acd544efbbeb6cc000004"
           }
         },
         "x-tags": [

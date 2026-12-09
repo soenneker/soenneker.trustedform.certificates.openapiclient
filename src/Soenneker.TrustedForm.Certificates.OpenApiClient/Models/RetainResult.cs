@@ -25,6 +25,8 @@ namespace Soenneker.TrustedForm.Certificates.OpenApiClient.Models
             else if (parseNode.GetChildNode("results") is { } nullNodeResults && nullNodeResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Results = null;
             if (parseNode.GetChildNode("vendor") is null) { _explicitNullValueVendor = default!; _explicitNullProperties?.Remove("vendor"); }
             else if (parseNode.GetChildNode("vendor") is { } nullNodeVendor && nullNodeVendor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Vendor = null;
+            if (parseNode.GetChildNode("vendor_account_id") is null) { _explicitNullValueVendorAccountId = default!; _explicitNullProperties?.Remove("vendor_account_id"); }
+            else if (parseNode.GetChildNode("vendor_account_id") is { } nullNodeVendorAccountId && nullNodeVendorAccountId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VendorAccountId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -69,6 +71,16 @@ namespace Soenneker.TrustedForm.Certificates.OpenApiClient.Models
         public string Vendor { get => _explicitNullValueVendor; set { _explicitNullValueVendor = value; AdditionalData?.Remove("vendor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vendor"); else _explicitNullProperties?.Remove("vendor"); } }
         private string _explicitNullValueVendor = default!;
 #endif
+        /// <summary>The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain of a web certificate with a valid value. It is absent when the request did not include it, when its format was not valid, when the certificate is not a web certificate (Facebook, mobile and social retains ignore it), or when your account had already retained the certificate.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VendorAccountId { get => _explicitNullValueVendorAccountId; set { _explicitNullValueVendorAccountId = value; AdditionalData?.Remove("vendor_account_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vendor_account_id"); else _explicitNullProperties?.Remove("vendor_account_id"); } }
+        private string? _explicitNullValueVendorAccountId = default!;
+#nullable restore
+#else
+        public string VendorAccountId { get => _explicitNullValueVendorAccountId; set { _explicitNullValueVendorAccountId = value; AdditionalData?.Remove("vendor_account_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vendor_account_id"); else _explicitNullProperties?.Remove("vendor_account_id"); } }
+        private string _explicitNullValueVendorAccountId = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.TrustedForm.Certificates.OpenApiClient.Models.RetainResult"/> and sets the default values.
         /// </summary>
@@ -92,12 +104,13 @@ namespace Soenneker.TrustedForm.Certificates.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "campaign_id", n => { CampaignId = n.GetStringValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
                 { "results", n => { Results = n.GetObjectValue<global::Soenneker.TrustedForm.Certificates.OpenApiClient.Models.RetainResultResults>(global::Soenneker.TrustedForm.Certificates.OpenApiClient.Models.RetainResultResults.CreateFromDiscriminatorValue); } },
                 { "vendor", n => { Vendor = n.GetStringValue(); } },
+                { "vendor_account_id", n => { VendorAccountId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -111,6 +124,7 @@ namespace Soenneker.TrustedForm.Certificates.OpenApiClient.Models
             writer.WriteStringValue("reference", Reference);
             writer.WriteObjectValue<global::Soenneker.TrustedForm.Certificates.OpenApiClient.Models.RetainResultResults>("results", Results);
             writer.WriteStringValue("vendor", Vendor);
+            writer.WriteStringValue("vendor_account_id", VendorAccountId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
