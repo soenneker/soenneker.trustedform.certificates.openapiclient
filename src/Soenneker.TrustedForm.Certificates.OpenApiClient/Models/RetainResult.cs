@@ -71,7 +71,7 @@ namespace Soenneker.TrustedForm.Certificates.OpenApiClient.Models
         public string Vendor { get => _explicitNullValueVendor; set { _explicitNullValueVendor = value; AdditionalData?.Remove("vendor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vendor"); else _explicitNullProperties?.Remove("vendor"); } }
         private string _explicitNullValueVendor = default!;
 #endif
-        /// <summary>The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain of a web certificate with a valid value. It is absent when the request did not include it, when its format was not valid, when the certificate is not a web certificate (Facebook, mobile and social retains ignore it), or when your account had already retained the certificate.</summary>
+        /// <summary>The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain with a valid value. It is absent when the request did not include it, when its format was not valid, or when your account had already retained the certificate.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? VendorAccountId { get => _explicitNullValueVendorAccountId; set { _explicitNullValueVendorAccountId = value; AdditionalData?.Remove("vendor_account_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vendor_account_id"); else _explicitNullProperties?.Remove("vendor_account_id"); } }

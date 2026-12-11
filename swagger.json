@@ -860,7 +860,7 @@
             "type": "string"
           },
           "vendor_account_id": {
-            "description": "The ActiveProspect account ID of the vendor that sent the lead, as returned by the Accounts API \u0060GET /api/network/connections\u0060 (\u0060company.account_id\u0060). It is a 24-character hexadecimal string. TrustedForm sends this value with the retain to its reporting. It is not stored with the certificate. It applies to web certificates only: Facebook, mobile and social retains ignore it. A value with a different format is ignored without an error, and the certificate is still retained.\n",
+            "description": "The ActiveProspect account ID of the vendor that sent the lead, as returned by the Accounts API \u0060GET /api/network/connections\u0060 (\u0060company.account_id\u0060). It is a 24-character hexadecimal string. TrustedForm sends this value with the retain to its reporting. It is not stored with the certificate. A value with a different format is ignored without an error, and the certificate is still retained.\n",
             "example": "535acd544efbbeb6cc000004",
             "pattern": "^[0-9a-fA-F]{24}$",
             "type": "string"
@@ -942,7 +942,7 @@
             "type": "string"
           },
           "vendor_account_id": {
-            "description": "The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain of a web certificate with a valid value. It is absent when the request did not include it, when its format was not valid, when the certificate is not a web certificate (Facebook, mobile and social retains ignore it), or when your account had already retained the certificate.\n",
+            "description": "The vendor account ID submitted with the retain request, trimmed and in lowercase. It is present only on a new retain with a valid value. It is absent when the request did not include it, when its format was not valid, or when your account had already retained the certificate.\n",
             "example": "535acd544efbbeb6cc000004",
             "type": "string"
           }
