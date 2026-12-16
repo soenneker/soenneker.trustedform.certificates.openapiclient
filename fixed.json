@@ -175,6 +175,9 @@
           }
         },
         "description": "Request individual Insights data points (\u0060properties\u0060) to be returned and terms for which to scan for in a certificate session replay.\n",
+        "x-tags": [
+          "Insights"
+        ],
         "example": {
           "properties": [
             "seconds_on_page",
@@ -208,10 +211,7 @@
               "home security system"
             ]
           }
-        },
-        "x-tags": [
-          "Insights"
-        ]
+        }
       },
       "InsightsResult": {
         "title": "InsightsResult",
@@ -225,6 +225,9 @@
           }
         },
         "description": "The Insights data points and page scan results for a certificate.\n\nNot every data point is reported by every certificate type. A data point that a certificate\u0027s type does not support is returned as \u0060null\u0060 when requested.\n\n| Property | Web | Mobile | Facebook Lead Ads | Social |\n| --- | --- | --- | --- | --- |\n| \u0060age_seconds\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n| \u0060approx_ip_geo\u0060 | \u2713 | \u2713 | \u2014 | \u2713 |\n| \u0060bot_detected\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060browser\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060confirmed_owner\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n| \u0060created_at\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n| \u0060domain\u0060 | \u2713 | \u2014 | \u2014 | \u2713 |\n| \u0060expires_at\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n| \u0060form_input_kpm\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060form_input_method\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060form_input_wpm\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060ip\u0060 | \u2713 | \u2713 | \u2014 | \u2713 |\n| \u0060is_framed\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060is_masked\u0060 | \u2713 | \u2713 | \u2014 | \u2014 |\n| \u0060num_sensitive_content_elements\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060num_sensitive_form_elements\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060os\u0060 | \u2713 | \u2713 | \u2014 | \u2713 |\n| \u0060page_url\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060parent_page_url\u0060 | \u2713 | \u2014 | \u2014 | \u2014 |\n| \u0060seconds_on_page\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n| \u0060session_replay_status\u0060 | \u2713 | \u2713 | \u2713 | \u2713 |\n",
+        "x-tags": [
+          "Insights"
+        ],
         "example": {
           "properties": {
             "age_seconds": 76287,
@@ -302,10 +305,7 @@
               "success": false
             }
           }
-        },
-        "x-tags": [
-          "Insights"
-        ]
+        }
       },
       "MatchLeadEmailParameters": {
         "title": "MatchLeadEmailParameters",
@@ -398,6 +398,9 @@
           }
         },
         "description": "The result of the \u0060match_lead\u0060 operation. The \u0060email\u0060 and \u0060phone\u0060 parameters are echoed and the \u0060result\u0060 property reports the outcome of the operation. More information is [available in our KB](https://support.activeprospect.com/hc/en-us/articles/44098172948884-TrustedForm-Lead-Matching).\n\nIf the operation result is not a \u0060success\u0060, TrustedForm was unable to confirm that the consumer information collected on the cert matches the lead it came with. This is a strong signal that the lead should not be contacted.\n\nThe result of the \u0060match_lead\u0060 operation does not impact the behavior of the \u0060retain\u0060 operation.\n",
+        "x-tags": [
+          "Match Lead"
+        ],
         "example": {
           "email": "janedoe@gmail.com",
           "phone": "51125551212",
@@ -406,10 +409,7 @@
             "phone_match": true,
             "success": true
           }
-        },
-        "x-tags": [
-          "Match Lead"
-        ]
+        }
       },
       "MethodNotAllowed": {
         "title": "MethodNotAllowed",
@@ -607,6 +607,9 @@
           }
         },
         "description": "The \u0060advertiser_name\u0060 parameter is optional but is required to populate the \u0060one_to_one\u0060 property.\n\nThe \u0060advertiser_name\u0060 parameter only applies to the One to One Consent value (returned as \u0060one_to_one\u0060). It has no effect on\nany other values returned by the Verify call.\n\nThe \u0060consent_language_acceptance_enabled\u0060, \u0060min_font_size_px_required\u0060, \u0060min_contrast_ratio_required\u0060, and \u0060opt_in_types_allowed\u0060 parameters are optional.\n",
+        "x-tags": [
+          "Verify"
+        ],
         "example": {
           "advertiser_name": "Acme Inc.",
           "min_contrast_ratio_required": 7,
@@ -616,10 +619,7 @@
             "pre-selected",
             "non-interactive"
           ]
-        },
-        "x-tags": [
-          "Verify"
-        ]
+        }
       },
       "VerifyResult": {
         "title": "VerifyResult",
@@ -659,6 +659,9 @@
             "$ref": "#/components/schemas/VerifyResultResult"
           }
         },
+        "x-tags": [
+          "Verify"
+        ],
         "example": {
           "advertiser_name": "Acme Inc.",
           "consent_language_acceptance_enabled": true,
@@ -683,10 +686,7 @@
             "opt_in_types_satisfied": true,
             "success": true
           }
-        },
-        "x-tags": [
-          "Verify"
-        ]
+        }
       },
       "InsightsParametersScansForbidden": {
         "oneOf": [
@@ -1397,12 +1397,12 @@
         ],
         "type": "string",
         "description": "The overall outcome of executed operations. Indicates whether the call succeeded, failed, or resulted in an error. Best practice is to use this property to determine if you should purchase a lead. A \u0060failure\u0060 or \u0060error\u0060 indicate that the lead should not be contacted. The reason for failure or error is revealed in the \u0060reason\u0060 property.\n",
-        "example": "success",
         "x-enumDescriptions": {
           "error": "An unexpected error occurred in one or more of the operations",
           "failure": "One or more operations were unsuccessful",
           "success": "All operations were successful"
         },
+        "example": "success",
         "x-ms-enum": {
           "name": "OutcomeOutcome",
           "modelAsString": false,
