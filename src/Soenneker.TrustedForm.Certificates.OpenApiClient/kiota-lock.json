@@ -2,7 +2,7 @@
   "descriptionHash": "A5D9709F5924F6AF674C3AC2D5D3DC91FE43279562EC3DE23A4131A8A090DA57E98E4DB8030054B0852F63451CA0FF21DAA364D731E5EEC85AA4891F43DA4C9F",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "TrustedFormCertificatesOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.TrustedForm.Certificates.OpenApiClient",
